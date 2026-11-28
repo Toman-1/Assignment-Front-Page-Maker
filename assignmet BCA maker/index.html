@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- Page metadata and local assets. -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f4ede3">
+    <meta name="description" content="Create an Integral University BCA assignment front page and download it as a PDF or editable Word document.">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; script-src 'self' https://cdnjs.cloudflare.com https://unpkg.com; script-src-attr 'none'; style-src 'self' https://fonts.googleapis.com; style-src-attr 'none'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:">
+    <title>BCA Assignment Front Page Maker</title>
+    <link rel="icon" href="assets/bca-logo-earthy.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script defer src="subjects.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" integrity="sha384-JcnsjUPPylna1s1fvi1u12X5qjY5OL56iySh75FdtrwhO/SWXgMjoVqcKyIIWOLk" crossorigin="anonymous"></script>
+    <script defer src="https://unpkg.com/docx@8.5.0/build/index.umd.js" integrity="sha384-4xaIisuLEy2lo2HkB2C4rEf7v8jbTb2kuogX6TkuEt9feTWKBSFSOzsqNNbV+sKh" crossorigin="anonymous"></script>
+    <script defer src="exports.js"></script>
+    <script defer src="script.js"></script>
+  </head>
+  <body>
+    <!-- Branding and utility introduction. -->
+    <header class="site-header">
+      <a class="brand" href="#home" aria-label="BCA Assignment Front Page Maker home">
+        <img class="brand-logo" src="assets/bca-logo-earthy.png" alt="">
+        <span>
+          <strong>Assignment Front Page Maker</strong>
+          <small>Integral University · BCA</small>
+        </span>
+      </a>
+      <div class="menu-frame">
+        <nav class="site-nav" aria-label="Main navigation">
+          <a href="#home" class="menu-tile" data-view-link="home" aria-current="page">
+            <span><strong>Home</strong><small>Make a front page</small></span>
+          </a>
+          <a href="#saved-profiles" class="menu-tile" data-view-link="saved-profiles">
+            <span><strong>Saved profiles</strong><small>Select or edit details</small></span>
+          </a>
+          <a href="#about" class="menu-tile" data-view-link="about">
+            <span><strong>About Me</strong><small>Meet the student creator</small></span>
+          </a>
+          <a href="#more-services" class="menu-tile" data-view-link="more-services">
+            <span><strong>More services</strong><small>Export and print options</small></span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="app-shell">
+      <section id="home" class="app-view" aria-labelledby="home-heading">
+        <section class="intro">
+          <p class="eyebrow">STUDENT TOOL</p>
+          <h1 id="home-heading">Your assignment cover page,<br class="desktop-break"> ready in a few clicks.</h1>
+          <p>Enter your details once, fill in the assignment information, and download a print-ready PDF or editable Word file.</p>
+        </section>
+        <div id="home-profile-prompt" class="home-profile-prompt" hidden>
+          <p>You can enter student details for this front page without saving them, or choose a saved profile.</p>
+          <a class="button button-primary" href="#saved-profiles" data-view-link="saved-profiles">Choose a saved profile</a>
+        </div>
+        <div class="home-actions" aria-label="Front page actions">
+          <button id="create-front-page" class="button button-primary" type="button">Create front page</button>
+          <button id="edit-front-page" class="button button-secondary" type="button">Edit front page</button>
+          <p id="home-actions-note" class="home-actions-note">Enter student details below or choose a saved profile.</p>
+        </div>
+
+        <!-- Assignment form and university document preview. -->
+        <section class="workspace" aria-label="Assignment front page form">
+        <div class="form-column">
+          <!-- Course, assignment, and faculty details. -->
+          <section id="assignment-card" class="card assignment-card" aria-labelledby="assignment-heading" hidden>
+            <div class="section-heading">
+              <span class="step-number">2</span>
+              <div>
+                <h2 id="assignment-heading">Assignment details</h2>
+              </div>
+            </div>
+            <form id="assignment-form" class="field-grid" novalidate>
+              <fieldset id="manual-student-fields" class="manual-student-fields">
+                <legend>Student details for this front page</legend>
+                <p class="manual-student-note">These details are used for this document only and are not saved to your profiles.</p>
+                <div class="field-grid manual-student-grid">
+                  <label class="field field-wide">
+                    <span>Full name</span>
+                    <input name="studentFullName" type="text" autocomplete="name" maxlength="100" required>
+                  </label>
+                  <label class="field">
+                    <span>Enrollment number</span>
+                    <input name="studentEnrollmentNumber" type="text" maxlength="40" required>
+                  </label>
+                  <label class="field">
+                    <span>Roll number</span>
+                    <input name="studentRollNumber" type="text" maxlength="40" required>
+                  </label>
+                  <label class="field">
+                    <span>Program</span>
+                    <input name="studentProgram" type="text" value="BCA" maxlength="40" required>
+                  </label>
+                  <label class="field">
+                    <span>Year</span>
+                    <select name="studentYear" required>
+                      <option value="">Select year</option>
+                      <option value="1">First Year</option>
+                      <option value="2">Second Year</option>
+                      <option value="3">Third Year</option>
+                    </select>
+                  </label>
+                  <label class="field">
+                    <span>Group / section</span>
+                    <input name="studentGroup" type="text" maxlength="30" required>
+                  </label>
+                </div>
+              </fieldset>
+              <label class="field">
+                <span>Semester</span>
+                <select name="semester" required>
+                </select>
+              </label>
+              <label class="field">
+                <span>Assignment</span>
+                <select name="assignment" required>
+                  <option value="">Select assignment</option>
+                  <option value="1">First Assignment</option>
+                  <option value="2">Second Assignment</option>
+                  <option value="3">Third Assignment</option>
+                </select>
+              </label>
+              <label id="subject-select-field" class="field field-wide" hidden>
+                <span>Subject</span>
+                <select name="subject">
+                  <option value="">Select a subject</option>
+                </select>
+              </label>
+              <label id="course-name-field" class="field field-wide">
+                <span>Course name</span>
+                <input name="courseName" type="text" maxlength="120" placeholder="Enter the official subject name" required>
+              </label>
+              <label id="course-code-field" class="field">
+                <span>Course code</span>
+                <input name="courseCode" type="text" maxlength="40" placeholder="Enter the official course code" required>
+              </label>
+              <label class="field">
+                <span>Faculty / professor name</span>
+                <input name="facultyName" type="text" maxlength="100" required>
+              </label>
+              <label class="field field-wide">
+                <span>Faculty designation</span>
+                <select name="designation" required>
+                  <option value="">Select designation</option>
+                  <option value="Associate Professor">Associate Professor</option>
+                  <option value="Assistant Professor">Assistant Professor</option>
+                </select>
+              </label>
+              <p id="subject-notice" class="info-note field-wide" hidden></p>
+              <p id="assignment-message" class="form-message field-wide" role="status" aria-live="polite"></p>
+              <div class="field-wide form-actions">
+                <button class="button button-primary" type="submit">Preview front page</button>
+              </div>
+            </form>
+          </section>
+        </div>
+
+        <!-- University document preview and controls. -->
+        <aside id="document-preview-section" class="preview-column">
+          <div class="preview-heading">
+            <div>
+              <p class="eyebrow">LIVE DOCUMENT</p>
+              <h2>Front page preview</h2>
+            </div>
+            <span class="paper-label">A4 · Portrait</span>
+          </div>
+          <div class="paper-stage">
+            <article id="document-preview" class="document-page" aria-label="Assignment front page preview">
+              <div class="document-content">
+                <!-- University heading and official seal. -->
+                <table class="doc-header">
+                  <tbody>
+                    <tr>
+                      <td class="doc-logo-cell"><img src="assets/university-logo.png" alt="Integral University seal"></td>
+                      <td class="doc-heading-cell">
+                        <div class="doc-university">INTEGRAL UNIVERSITY, LUCKNOW</div>
+                        <div class="doc-department">DEPARTMENT OF COMPUTER APPLICATION</div>
+                        <div id="doc-assignment-title" class="doc-assignment-title">SECOND ASSIGNMENT, ODD SEMESTER</div>
+                        <div class="doc-session">SESSION: 2026-2027</div>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+
+                <!-- Student course information table. -->
+                <table class="course-table">
+                  <tbody>
+                    <tr class="doc-note-row"><th colspan="2">(To be filled by the student)</th></tr>
+                    <tr><th>COURSE NAME</th><td id="doc-course-name"></td></tr>
+                    <tr><th>COURSE CODE</th><td id="doc-course-code"></td></tr>
+                  </tbody>
+                </table>
+
+                <!-- Teacher evaluation and marks table. -->
+                <table class="evaluation-table">
+                  <tbody>
+                    <tr class="doc-note-row"><th colspan="5">(To be evaluated by the teacher)</th></tr>
+                    <tr class="evaluation-head">
+                      <th>Section</th>
+                      <th>Question No.</th>
+                      <th>Part</th>
+                      <th>Max Marks of each Question</th>
+                      <th>Obtained Marks</th>
+                    </tr>
+                    <tr>
+                      <td class="merged-center" rowspan="5">A</td>
+                      <td class="merged-center" rowspan="5">1</td>
+                      <td class="part-cell">(a)</td>
+                      <td rowspan="5"></td>
+                      <td></td>
+                    </tr>
+                    <tr><td class="part-cell">(b)</td><td></td></tr>
+                    <tr><td class="part-cell">(c)</td><td></td></tr>
+                    <tr><td class="part-cell">(d)</td><td></td></tr>
+                    <tr><td class="part-cell">(e)</td><td></td></tr>
+                    <tr class="total-marks-row"><th colspan="5">Total marks in figures:</th></tr>
+                    <tr class="total-marks-row"><th colspan="5">Total marks in words:</th></tr>
+                  </tbody>
+                </table>
+
+                <!-- Student and faculty submission details. -->
+                <table class="doc-submission">
+                  <tbody>
+                    <tr class="doc-note-row">
+                      <td>(To be filled by the student)</td>
+                      <td></td>
+                    </tr>
+                    <tr class="submission-head">
+                      <th>Submitted By</th>
+                      <th>Submitted To</th>
+                    </tr>
+                    <tr><td id="doc-student-name"></td><td>Name of Faculty:</td></tr>
+                    <tr><td id="doc-enrollment"></td><td id="doc-faculty-name"></td></tr>
+                    <tr><td id="doc-roll"></td><td id="doc-designation"></td></tr>
+                    <tr><td id="doc-program"></td><td></td></tr>
+                    <tr><td id="doc-year-semester"></td><td></td></tr>
+                    <tr><td id="doc-group"></td><td></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+          </div>
+          <p id="document-notice" class="preview-caption">Enter student and assignment details to prepare the document.</p>
+          <div class="download-actions">
+            <button id="download-pdf" class="button button-primary" type="button" disabled>Download PDF</button>
+            <button id="download-docx" class="button button-secondary" type="button" disabled>Download DOCX</button>
+            <button id="print-page" class="button button-secondary" type="button" disabled>Print</button>
+          </div>
+          <p id="download-message" class="form-message" role="status" aria-live="polite"></p>
+        </aside>
+        </section>
+      </section>
+
+      <section id="saved-profiles" class="app-view saved-profiles-view" aria-labelledby="profiles-view-heading" hidden>
+        <div class="page-heading">
+          <p class="eyebrow">YOUR DETAILS</p>
+          <h1 id="profiles-view-heading">Saved profiles</h1>
+          <p>Choose a profile for this assignment, update its details, or add another profile on this device.</p>
+        </div>
+        <section id="student-profile" class="card profile-card" aria-labelledby="profile-heading">
+          <div class="section-heading">
+            <span class="step-number">1</span>
+            <div><h2 id="profile-heading">Student profile</h2></div>
+          </div>
+          <div id="saved-profile-prompt" class="profile-summary" hidden>
+            <p class="saved-profile-message">Choose a saved profile to use, edit, or remove it.</p>
+            <label class="field saved-profile-select-field">
+              <span>Saved profiles</span>
+              <select id="saved-profile-select" aria-label="Choose a saved student profile"></select>
+            </label>
+            <div id="saved-profile-details" class="profile-details"></div>
+            <div class="profile-actions">
+              <button id="use-saved-profile" class="button button-primary" type="button">Use selected profile</button>
+              <button id="edit-saved-profile" class="button button-secondary" type="button">Edit selected</button>
+              <button id="add-saved-profile" class="button button-secondary" type="button">Add profile</button>
+              <button id="clear-saved-profile" class="text-button danger-text" type="button">Delete selected</button>
+            </div>
+          </div>
+          <div id="profile-summary" class="profile-summary" hidden>
+            <div id="profile-summary-content" class="profile-details"></div>
+            <div class="profile-actions">
+              <button id="edit-profile" class="text-button" type="button">Edit details</button>
+              <button id="switch-profile" class="text-button" type="button">Choose another profile</button>
+              <button id="add-profile" class="text-button" type="button">Add profile</button>
+              <button id="reset-profile" class="text-button danger-text" type="button">Delete profile</button>
+            </div>
+          </div>
+          <form id="profile-form" class="field-grid" novalidate>
+            <label class="field field-wide">
+              <span>Full name</span>
+              <input name="fullName" type="text" autocomplete="name" maxlength="100" required>
+            </label>
+            <label class="field">
+              <span>Enrollment number</span>
+              <input name="enrollmentNumber" type="text" maxlength="40" required>
+            </label>
+            <label class="field">
+              <span>Roll number</span>
+              <input name="rollNumber" type="text" maxlength="40" required>
+            </label>
+            <label class="field">
+              <span>Program</span>
+              <input name="program" type="text" value="BCA" maxlength="40" required>
+            </label>
+            <label class="field">
+              <span>Year</span>
+              <select name="year" required>
+                <option value="">Select year</option>
+                <option value="1">First Year</option>
+                <option value="2">Second Year</option>
+                <option value="3">Third Year</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Semester</span>
+              <select name="semester" required>
+                <option value="">Select semester</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Group / section</span>
+              <input name="group" type="text" maxlength="30" required>
+            </label>
+            <p id="profile-message" class="form-message field-wide" role="status" aria-live="polite"></p>
+            <div class="field-wide form-actions">
+              <button class="button button-primary" type="submit">Save student profile</button>
+              <button id="cancel-profile-edit" class="button button-secondary" type="button" hidden>Cancel</button>
+            </div>
+          </form>
+        </section>
+      </section>
+
+      <section id="about" class="app-view info-section about-section" aria-labelledby="about-heading" hidden>
+        <div class="about-profile-tile">
+          <img class="about-profile-image" src="assets/toman-profile.jpeg" alt="Toman's profile picture" loading="lazy" decoding="async">
+          <div class="info-section-heading about-profile-heading">
+            <p class="eyebrow">ABOUT ME</p>
+            <h2 id="about-heading">Hi! I'm Toman</h2>
+            <p>BCA student at Integral University, Lucknow</p>
+          </div>
+        </div>
+        <div class="about-copy">
+          <p>I'm a BCA student at Integral University, Lucknow.</p>
+          <p>I enjoy exploring technology and building useful things that make everyday tasks easier.</p>
+          <p>I created this website to help fellow students save time and avoid the repetitive work of preparing assignment front pages manually.</p>
+          <p>My goal is to make student life a little simpler through technology and practical solutions.</p>
+          <p>This is an independent student-built project, created with fellow students in mind.</p>
+          <p class="about-tagline"><strong>Built by a student, for students.</strong></p>
+          <div class="about-links" aria-label="Toman's social profiles">
+            <a class="about-link" href="https://www.linkedin.com/in/akhand-singh-4a7267360/" target="_blank" rel="noopener noreferrer">LinkedIn profile</a>
+            <a class="about-link" href="https://github.com/Toman-1" target="_blank" rel="noopener noreferrer">GitHub profile</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="more-services" class="app-view info-section services-section" aria-labelledby="services-heading" hidden>
+        <div class="info-section-heading">
+          <p class="eyebrow">MY OTHER WEBSITES</p>
+          <h2 id="services-heading">More services</h2>
+          <p>Explore my other projects.</p>
+        </div>
+        <div class="service-grid">
+          <a class="service-card service-link" href="https://make-bills.akhandsingh2007317.workers.dev" target="_blank" rel="noopener noreferrer">
+            <span class="service-icon service-icon-word" aria-hidden="true">BILL</span>
+            <h3>Bill Making Website</h3>
+            <p>Visit my website for making bills.</p>
+            <span class="service-url">make-bills.akhandsingh2007317.workers.dev</span>
+          </a>
+          <a class="service-card service-link" href="https://1st-website-kappa.vercel.app/" target="_blank" rel="noopener noreferrer">
+            <span class="service-icon service-icon-print" aria-hidden="true">PDF</span>
+            <h3>PDF Converter</h3>
+            <p>Visit my PDF conversion website.</p>
+            <span class="service-url">1st-website-kappa.vercel.app</span>
+          </a>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <p>Independent student-built project. Student profiles stay in this browser.</p>
+      <button id="open-site-disclaimer" class="footer-notice-button" type="button" aria-controls="site-disclaimer">Privacy notice / Revoke</button>
+    </footer>
+
+    <dialog id="site-disclaimer" class="disclaimer-dialog" aria-labelledby="disclaimer-heading" aria-describedby="disclaimer-description">
+      <div id="disclaimer-content" class="disclaimer-content">
+        <p class="eyebrow">IMPORTANT NOTICE</p>
+        <h2 id="disclaimer-heading">Please read before continuing</h2>
+        <div id="disclaimer-description" class="disclaimer-copy">
+          <p>This is <strong>not an official Integral University (IUL) website</strong>. It was created for experimentation and learning only.</p>
+          <p class="disclaimer-warning">The website may contain bugs. Use it at your own risk.</p>
+          <p>Student details are not submitted to an application backend. Saved profiles stay in this browser, and details entered for a one-time front page are not saved to your profiles. This page loads fonts and PDF/Word export libraries from Google Fonts, cdnjs, and unpkg; those providers may receive routine connection metadata, such as your IP address, while delivering these files.</p>
+          <p>Thank you for understanding.</p>
+        </div>
+        <p class="revoke-note">Choosing Revoke clears saved student profiles from this browser and blocks the website for this visit.</p>
+        <div class="disclaimer-actions">
+          <button id="continue-site" class="button button-primary" type="button">Continue</button>
+          <button id="revoke-site" class="button button-secondary revoke-button" type="button">Revoke and clear profiles</button>
+        </div>
+      </div>
+      <div id="disclaimer-revoked" class="disclaimer-content" hidden>
+        <p class="eyebrow">ACCESS REVOKED</p>
+        <h2>Saved profiles cleared</h2>
+        <p id="revoke-status" class="disclaimer-copy" role="status">Saved student profiles were removed from this browser. The website is blocked for this visit; close this tab to leave.</p>
+      </div>
+      <p id="disclaimer-error" class="disclaimer-error" role="alert" hidden></p>
+    </dialog>
+  </body>
+</html>
